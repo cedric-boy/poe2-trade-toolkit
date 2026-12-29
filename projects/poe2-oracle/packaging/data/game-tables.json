@@ -1,0 +1,60 @@
+{
+  "patch": "1.0.1.2.2",
+  "translations": ["English", "Russian"],
+  "tables": [
+    {
+      "name": "BaseItemTypes",
+      "columns": [
+        "Id",
+        "ItemClass",
+        "Name",
+        "Width",
+        "Height",
+        "ItemVisualIdentity"
+      ]
+    },
+    {
+      "name": "ItemClasses",
+      "columns": ["Id", "Name"]
+    },
+    {
+      "name": "ItemVisualIdentity",
+      "columns": ["Id", "DDSFile"]
+    },
+    {
+      "name": "Words",
+      "columns": ["Text", "Text2"]
+    },
+    {
+      "name": "UniqueStashLayout",
+      "columns": ["WordsKey", "ItemVisualIdentityKey"]
+    },
+    {
+      "name": "Expedition2Recipes",
+      "columns": [
+        "Id",
+        "Runes",
+        "Description",
+        "MinLevelReq",
+        "MaxLevelReq",
+        "Reward",
+        "RewardCount",
+        "RewardGemLevel"
+      ]
+    },
+    {
+      "name": "Expedition2Runes",
+      "columns": ["Id", "TomeArt"]
+    },
+    {
+      "name": "CurrencyExchange",
+      "columns": [
+        "Item",
+        "Category",
+        "SubCategory",
+        "EnabledInStandardLeague",
+        "EnabledInChallengeLeague"
+      ]
+    }
+  ]
+}

@@ -91,6 +91,48 @@ Such-URL- und Seen-Filter. Zeilenangaben beziehen sich auf die Kopien unter
 | DOM-Beobachtung | Neue `.row` in `.resultset` → Flash + Notification | `content.js:55-86` |
 | Kein Preis-/Mod-/Seen-Filter | reine Anzeige | `content.js`, `README.md` |
 
+## 8. Arbiter (`projects/arbiter-shazam-poe2-dashboard`)
+
+- **Reprice (Preis-/Währungsvergleich):** Regel `v_H ≥ v_C* · (1 + τ)` mit `τ = 0,05`;
+  nur Zeilen mit `amount > 0`, `P[currency] > 0` und `currency ∈ O` (Filteroptionen)
+  werden verglichen; Fetches nur mit Headroom und 5-Min-Cache (`docs/reprice-design.md`).
+- **Mod-Relaxierung:** `desktop/src/trade/relax.js` („Close-enough“ für Rares),
+  Mod-Pool/Regex in `backend/app/modpool.py` und `desktop/src/trade/modsearch.js`.
+- **Merchant/Stash/Strat/Arbitrage:** `merchant.js`, `stashhistory.py`,
+  `stratcalc.py`, `arbitrage/{board,convert,graph,routes}.py` (Gold-Kosten,
+  Mehrhop-Pfade).
+- **Kein Deal-Score wie scalpel:** Kernfilter sind Preis-/Währungsvergleich,
+  Arbitrage-Graph, Mod-Relaxierung; Merchant-/Stash-Auswertung.
+
+## 9. Exilium (`projects/exilium`)
+
+- **Margin/Floor:** `src/snipe/margin.ts` – `assessMargin` (Referenz poe.ninja),
+  `assessMarginAgainstFloor` (Such-Boden = günstigstes anderes Listing derselben
+  Suche, für nicht indexierbare Items wie unidentifizierte Uniques/Rares),
+  `passesMarginGate` (Schwelle `minMarginPct`; unbekannte Marge passiert markiert als
+  `unknownMargin`), `assessListingOnly` (keine Referenz, nie raten).
+- **Such-Boden:** `src/snipe/reward-floor.ts` / `resolve-search.ts` ermitteln den
+  Boden über die live eingeloggte Seite (10-min-Cache).
+- **Suchbudget:** `src/snipe/search-budget.ts` – `DEFAULT_SEARCH_WINDOWS`
+  `{5/10 s, 10/60 s, 40/300 s}`, `nextSearchSlot`, `pruneSearchHistory` (Headroom
+  für Hand-Suchen, verhindert Multi-Minuten-Lockout).
+- **Signale:** `src/signals/{mean-reversion,cross-rate,change24h,trade-plan,
+  watch-eval}.ts`, `src/pricing/price-item.ts`.
+- **Port:** `shared/poe2_toolkit/budget.py` (Suchfenster + Margin/Floor).
+
+## 10. PoE2 Oracle (`projects/poe2-oracle`)
+
+- **Item-Parser:** `crates/item-parser/src/{modifiers,roll,properties,catalog_match,
+  categories}.rs` + `data/stat-matchers-{en,ru}.tsv`; liest EN/RU-Item-Text.
+- **Stat-Filter:** `crates/stat-filters/src/{pseudo,tiers,weighted,better,profile,
+  rank,property}.rs` + `data/mod-tiers.tsv` (RePoE/GGG-Daten, NOTICE beachten):
+  Pseudo-Resistenzen, Tier-Gewichte, Waffen-DPS, Profil-/Ranking-Logik.
+- **Preise/Rate-Limit:** `crates/trade-client/src/{cx,scout,rates,whisper,
+  rate_limit}.rs`; CX-Digest (3-Volumen-Fenster, Liquiditäts-Schwelle 20),
+  poe2scout; Header-Pacing (`X-Rate-Limit-*`/`-State`, `Retry-After`, 429 sperrt IP,
+  „eine Anfrage unter Cap wartet“).
+- **Port:** `shared/poe2_toolkit/rate_limits.py` (Header-Limiter + Arbiter-Headroom).
+
 ## Vergleich der Preis-/Underpriced-Ansätze
 
 | Ansatz | Projekte | Kern |
@@ -101,6 +143,13 @@ Such-URL- und Seen-Filter. Zeilenangaben beziehen sich auf die Kopien unter
 | Mod-Gewichtung mit Pflichtfeldern | scalpel-deals | `scoreMods`, `missingRequired` |
 | Wertschwelle für Lootfilter | MrW | `min_value` + Einheit + Wertgruppen |
 | Trade-Suchfilter (Stats/Filter) | MrW, Appello, Eryzil, henrypan16 | Query/URL-basiert, teils gespeicherte Suchen |
+| Search-Floor-Margin (Such-Boden) | Exilium | Marge gegen günstigstes anderes Listing derselben Suche statt Referenz; unbekannte Marge markiert |
+| Stat-/Tier-/Pseudo-Filter + Item-Parser | PoE2 Oracle | Item-Text EN/RU → Trade-Filter (Mod-Tiers, Pseudo-Resistenzen, Waffen-DPS) |
+| Reprice + Arbitrage-Graph mit Gold-Kosten | Arbiter | Vergleich gegen Live-Kurse (τ=0,05), Mehrhop-Pfade, Mod-Relaxierung |
+| Suchbudget / Header-Rate-Limiter | Exilium, Oracle, Arbiter, Appello, MrW | Suchfenster bzw. Header-Pacing; Ports in `shared/` |
 
 Die portierte gemeinsame Umsetzung der reinen Filterlogik liegt in
-`shared/poe2_toolkit/filters.py` (siehe `shared/README.md`).
+`shared/poe2_toolkit/filters.py`; neu aus Runde 2:
+`shared/poe2_toolkit/budget.py` (Suchbudget + Search-Floor-Margin, Exilium) und
+`shared/poe2_toolkit/rate_limits.py` (Header-Limiter aus Oracle + Headroom aus Arbiter)
+(siehe `shared/README.md`).

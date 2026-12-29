@@ -12,15 +12,21 @@ Rechtsberatung).
 | Eryzil PoE2 Trade Sniper | `LICENSE` | **MIT** | Eryzil-GitHub | MIT-Pflichten beachten (LICENSE liegt im Projekt). Abhängigkeiten: Streamlit (Apache-2.0), requests (Apache-2.0), plyer (MIT). Enthält `assets/notification.wav`. |
 | POE Live Monitor (henrypan16) | **keine** | Keine Lizenzdatei | henrypan16 | Ohne Lizenz: alle Rechte vorbehalten. Enthält WebView2-Referenz (Microsoft-WebView2-Lizenz) und Inno-Setup-Skript; App-Assets (`app.ico`, `divineorb.png`, `docs/*`). |
 | PoE2 Trade Sniper (Jaymes) | **keine** | Keine Lizenzdatei | JaymesTMorris | Nur 7 kleine Dateien; ohne Lizenz rechtlich unklar. |
+| Arbiter (`arbiter-shazam-poe2-dashboard`) | `LICENSE`, `desktop/src/vendor/ee2-query/LICENSE.EE2`, `desktop/src/vendor/ee2-query/NOTICE`, `frontend/public/sounds/LICENSE.txt` | **MIT** (+ vendored EE2-Query MIT) | Copyright (c) 2026 Shazambom; vendored EE2-Query: MIT, Copyright (c) 2020 Alexander Drozdov (Exiled Exchange 2 / Awakened PoE Trade) | MIT-Urheberrechts- und Erlaubnistext beilegen. Die vendored EE2-Query-Dateien (`desktop/src/vendor/ee2-query/`) stehen unter der beiliegenden `LICENSE.EE2` (MIT) + `NOTICE`; die Sounds unter `frontend/public/sounds/` haben eine eigene `LICENSE.txt` (beachten). |
+| Exilium (`exilium`) | `LICENSE` | **MIT** | Copyright (c) 2026 andrewli8 | MIT-Pflichten beachten (LICENSE liegt im Projekt); keine separaten vendored Lizenzen gefunden (Abhängigkeiten siehe `package.json`). |
+| PoE2 Oracle (`poe2-oracle`) | `LICENSE-MIT`, `LICENSE-APACHE`, `crates/*/data/NOTICE`, `crates/poe2-oracle/assets/data/NOTICE`, `site/LICENSE-*.txt` | **MIT OR Apache-2.0** | Copyright (c) 2026 mttzzz | Wahlweise MIT **oder** Apache-2.0; Lizenztext und NOTICE-Dateien beilegen. NOTICE-Dateien: `crates/item-parser/data/NOTICE` (stat-matchers aus Exiled Exchange 2, MIT, © 2020 Alexander Drozdov), `crates/stat-filters/data/NOTICE` (mod-tiers aus RePoE/MIT, Daten GGG), `crates/trade-client/data/NOTICE` (cx-items aus GGG-Spiel-/Trade-Daten, poe-dat-viewer MIT), `crates/poe2-oracle/assets/data/NOTICE`. Generierte TSV-Daten können GGG-Rechte tragen. |
 | **Neu: Root-Dateien** (`README.md`, `docs/*`, `shared/*`, Root-`LICENSE`) | Root-`LICENSE` | **MIT** (nur neue Dateien) | PoE2 Trade Toolkit contributors, 2026 | Der Root-`LICENSE` stellt klar, dass MIT **nur** für die neuen Dateien gilt; `projects/*` behalten ihre Original-Lizenzen. |
 
 ## MIT-Pflichten (Kurzfassung)
 
-Bei Weitergabe von MrW Overlay, scalpel-deals und Eryzil (sowie der neuen
-Dateien) müssen jeweils Urheberrechtsvermerk und MIT-Erlaubnistext beiliegen.
-Die Original-`LICENSE`-Dateien sind in den jeweiligen `projects/`-Ordnern
+Bei Weitergabe von MrW Overlay, scalpel-deals, Eryzil, Arbiter, Exilium und PoE2 Oracle
+(sowie der neuen Dateien) müssen jeweils Urheberrechtsvermerk und Lizenz-Erlaubnistext
+beiliegen. Die Original-`LICENSE`-Dateien sind in den jeweiligen `projects/`-Ordnern
 enthalten. Beim MrW Overlay ist zusätzlich die `NOTICE` mit den ausgenommenen
-Fremd-Assets zu beachten.
+Fremd-Assets zu beachten; bei Arbiter die vendored `LICENSE.EE2`/`NOTICE` und die
+Sound-`LICENSE.txt`; bei PoE2 Oracle die NOTICE-Dateien (Fremd-/GGG-Daten).
+Der Root-`LICENSE` (MIT) gilt weiterhin **nur** für neue Dateien (README, `docs/`,
+`shared/`), nicht für `projects/*`.
 
 ## Projekte ohne Lizenzdatei
 

@@ -12,6 +12,15 @@ danach `.git` entfernt und unverändert unter `projects/` abgelegt.
 | `eryzil-poe2-trade-sniper` | https://github.com/Eryzil-GitHub/poe2-trade-sniper | main | `1abc0f72e956728584834b9cf4c7138d25951033` | 2026-06-23T14:40:16+02:00 | MIT |
 | `henrypan16-poe2-live-monitor` | https://github.com/henrypan16/poe2-live-monitor | master | `912ac88cb44ced46c84512fea88f25bf1337102a` | 2026-12-21T13:36:16-05:00 | keine LICENSE-Datei |
 | `jaymes-poe2-trade-sniper` | https://github.com/JaymesTMorris/poe2-trade-sniper | master | `d4915402be5091e2dce8976955074cb2c273f5b5` | 2026-12-28T11:50:40-05:00 | keine LICENSE-Datei |
+| `arbiter-shazam-poe2-dashboard` | https://github.com/Shazambom/shazam-poe2-dashboard | main | `bac475c65496b0c2a19b1d40c50accf3d412c71a` | 2026-12-29T13:41:00-05:00 | MIT (+ vendored EE2-Query MIT: `desktop/src/vendor/ee2-query/LICENSE.EE2` + `NOTICE`) |
+| `exilium` | https://github.com/andrewli8/exilium | main | `58f34b9ec50bacc0e6052e2739b8793f8c275a83` | 2026-11-21T20:44:59-05:00 | MIT |
+| `poe2-oracle` | https://github.com/mttzzz/poe2-oracle | main | `d64c5e86d5eb07bdebc66831c0ddfe68d9e10641` | 2026-12-29T16:39:00Z | MIT OR Apache-2.0 (+ NOTICE-Dateien in `crates/*/data/NOTICE` und `crates/poe2-oracle/assets/data/NOTICE`) |
+
+Hinweis Runde 2 (2026-12-29): `arbiter-shazam-poe2-dashboard`, `exilium` und `poe2-oracle`
+wurden am 2026-12-29 aus den lokalen Shallow-Klonen (`repos\bewertung\…`) übernommen; ein
+frischer `git clone --depth 1` am 2026-12-29 bestätigte jeweils denselben HEAD-Commit.
+Originale wurden nur um `.git` erleichtert, sonst unverändert (inkl. Lizenzen, NOTICE und
+`.env.example` bei Arbiter).
 
 Hinweis: `poe2-trade-sniper` (Eryzil) und `poe2-trade-sniper` (Jaymes) haben im
 Original denselben Repo-Namen; hier sind sie zur Unterscheidung mit dem

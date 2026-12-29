@@ -1,0 +1,62 @@
+# The lane contract for this project.
+#
+# The [image] section: the shared lanes/runner:1 (node/bun/chromium) doesn't carry the Rust toolchain
+# this workspace needs. A custom image based on the official rust one instead:
+# mingw-w64 (cross-compiling the app for x86_64-pc-windows-gnu, its only platform;
+# the oracle-web server is built for Linux with the same toolchain) plus the
+# rustfmt/clippy components for the CI gate (step 9 of the architecture plan) and Bun: format, lint and
+# types of the site's JavaScript. An earlier revision of this
+# file mentioned Xvfb + Mesa lavapipe for a Linux/X11-based spike; that spike and its platform module
+# were removed the same day: the app targets only Windows, a second platform backend is not
+# supported.
+#
+# [install] installs Node types for checking packaging/render-ui.mjs (package.json); Cargo has no separate
+# install step: dependencies are fetched on the first `cargo build`/`cargo run --example`.
+
+[install]
+cmd = "bun install --frozen-lockfile"
+marker = "node_modules"
+
+[image]
+ref = "build:lanes/runner.Dockerfile"
+
+# Dev server: oracle-web, the oracle.pushka.biz service, straight from the checkout: the site, the guide
+# and the API in the production layout, without GitHub and Telegram tokens (dry run). `lane dev up`, and
+# http://<laneHost> opens from any machine on the local network; after editing the server or
+# docs/guide, `lane dev restart`. The first start takes minutes (cloning the GPUI git dependency and a
+# release build): the dev pod has only a readiness probe, which doesn't restart the pod. Details are in
+# lanes/dev.sh.
+[dev]
+cmd = ["bash", "lanes/dev.sh"]
+health = "/healthz"
+
+# The caches are node volumes mounted by each lane's runner (herdr-lanes, manifests/runner.yaml):
+# one instance for all worktrees, not a copy in each.
+#
+# The Cargo home directory is /var/cache/lanes/cargo: the registry and the clone of the GPUI git dependency
+# are downloaded once per node, not into .tmp/ of every new worktree (there it is about 4 minutes of network
+# and 1.7 GB of SSD writes). Cargo itself deletes what goes unused from it (packages not touched for one to
+# three months).
+#
+# sccache (the binary is in lanes/runner.Dockerfile) puts into /var/cache/lanes/sccache the results of
+# rustc and of the C compiler calls from build scripts (the cc crate sends them through RUSTC_WRAPPER), and
+# a cold build of a new worktree takes ready results from earlier ones. The key includes the paths of the
+# crate sources, the rustc working directory and CARGO_HOME, so the Cargo home directory must be the same
+# for all lanes: with .tmp/cargo-home not a single key matched in the second worktree (measured 12.11.2026,
+# sccache 0.19.0, `cargo test --workspace --exclude poe2-oracle --no-run`: 0 hits out of 664; with a
+# shared directory 628, of which Rust 188 out of 224). What does not match: the project's crates (each
+# worktree has its own checkout path) and those whose rustc reads OUT_DIR from the worktree's target/:
+# serde, serde_core and everything that depends on them. sccache 0.19.0 does not strip the path for Rust:
+# SCCACHE_BASEDIRS for Rust landed in main on 02.11.2026 but did not make it into a release. sccache does
+# not cache incremental builds, hence CARGO_INCREMENTAL = "0" (the same as incremental = false in
+# Cargo.toml, but for release too). Each sccache server counts the cache size limit for itself.
+#
+# The dev pod does not get these volumes (it mounts a single checkout): lanes/dev.sh uses its own
+# CARGO_HOME in .tmp/cargo-home and runs rustc without sccache. Builds (target/, .tmp/lane-dev/target) and
+# old junk in .tmp/ are swept once a day by lanes/tidy.py (the poe2-oracle-tidy timer on the host).
+[env]
+CARGO_HOME = "/var/cache/lanes/cargo"
+RUSTC_WRAPPER = "sccache"
+SCCACHE_DIR = "/var/cache/lanes/sccache"
+SCCACHE_CACHE_SIZE = "10G"
+CARGO_INCREMENTAL = "0"

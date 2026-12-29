@@ -1,6 +1,7 @@
 # Secrets / runtime files (never commit)
 .env
 .env.*
+!.env.example
 poe_bot_data.json
 error.log
 *.session

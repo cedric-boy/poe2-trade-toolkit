@@ -15,11 +15,18 @@ Klondatum in [PROVENANCE.md](PROVENANCE.md)):
 | Eryzil-GitHub/poe2-trade-sniper | `projects/eryzil-poe2-trade-sniper/` |
 | henrypan16/poe2-live-monitor | `projects/henrypan16-poe2-live-monitor/` |
 | JaymesTMorris/poe2-trade-sniper | `projects/jaymes-poe2-trade-sniper/` |
+| Shazambom/shazam-poe2-dashboard | `projects/arbiter-shazam-poe2-dashboard/` |
+| andrewli8/exilium | `projects/exilium/` |
+| mttzzz/poe2-oracle | `projects/poe2-oracle/` |
 
 Die Originale wurden **nicht** inhaltlich verändert. Zwei gleichnamige Repos
 (`poe2-trade-sniper` von Eryzil und Jaymes) wurden zur Eindeutigkeit mit
 Autorenpräfix versehen. Build-Systeme, Lizenzen und Abhängigkeiten der
-Originale bleiben intakt.
+Originale bleiben intakt. Runde 2 (2026-12-29) ergänzte **Arbiter**, **Exilium**
+und **PoE2 Oracle** unverändert (nur `.git` entfernt); ein frischer
+`git clone --depth 1` bestätigte die übernommenen Commits. Arbiter bringt
+`.env.example` (Platzhalter, keine Werte) mit; die Root-`.gitignore` erlaubt es
+per `!.env.example` wieder.
 
 ## Was ist neu (und klar getrennt)?
 
@@ -31,11 +38,34 @@ Originale bleiben intakt.
 | `docs/FILTER.md` | alle Filter mit Datei/Zeile-Beleg | Filterverständnis |
 | `docs/LIZENZEN.md` | Lizenzübersicht + Pflichten/Risiken | Rechtliche Trennung |
 | `docs/PROVENANCE.md` | Quell-URLs, Commits, Klondatum | Nachweis |
+| `shared/poe2_toolkit/budget.py` | Suchbudget (Exilium `search-budget.ts`) + Margin/Such-Boden (Exilium `margin.ts`), NEU in Runde 2 | Wiederverwendung |
+| `shared/poe2_toolkit/rate_limits.py` | Header-Rate-Limiter (PoE2 Oracle `rate_limit.rs`) + Headroom (Arbiter `gateway.py`), NEU in Runde 2 | Wiederverwendung |
+| `shared/tests/test_budget.py` | Unit-Tests für die Runde-2-Bausteine | Absicherung |
 | `shared/poe2_toolkit/filters.py` | portierte gemeinsame Filterlogik (Python, ohne Abhängigkeiten) | Wiederverwendung |
 | `shared/tests/test_filters.py` | Unit-Tests (unittest) | Absicherung |
 | `shared/merged_schema.sql` | vorgeschlagenes gemeinsames SQLite-Schema | Integrationsentwurf |
 | `shared/README.md` | Erklärung der gemeinsamen Bausteine | Doku |
 | Root-`LICENSE`, `.gitignore` | MIT nur für neue Dateien; Ausschluss von Secrets/Laufzeitdateien | Lizenz-/Hygiene |
+
+## Aufnahme Runde 2 (2026-12-29): Arbiter, Exilium, PoE2 Oracle
+
+- **Grundlage:** `wiki\2026-12-29-bewertung-repos-runde2.md` – Arbiter und Exilium
+  als „sehr gute Ergänzung“, PoE2 Oracle als „gute Ergänzung“; Auftrag von Cede,
+  die als gut/sehr gut bewerteten Repos ins Toolkit aufzunehmen.
+- **Entscheidung:** alle drei als `projects/` aufnehmen (Lizenzen:
+  Arbiter MIT + vendored EE2-Query MIT; Exilium MIT; PoE2 Oracle MIT OR
+  Apache-2.0 + NOTICE-Dateien). Keine Code-Änderungen an den Originalen,
+  `poe2-oracle` mit beiden Lizenzen und allen NOTICE-Dateien.
+- **Toolkit-Bezug:** neue gemeinsame Bausteine `shared/poe2_toolkit/budget.py`
+  (Exilium-Suchbudget + Search-Floor-Margin) und `rate_limits.py`
+  (Oracle-Header-Limiter + Arbiter-Headroom); `filters.py` unverändert.
+  Tests: 28/28 grün (statt 8/8).
+- **Docs:** `PROVENANCE.md`, `LIZENZEN.md`, `ANALYSE.md` (Abschnitte 8–10),
+  `DATENBANKEN.md` (Abschnitte 8–10), `FILTER.md` (Abschnitte 8–10), `README.md`
+  und diese Datei nachgezogen.
+- **Offene Optionen (Vorschläge):** Markt-DB-/Snapshot-Tabellen von Arbiter und
+  Exilium in `merged_schema.sql` übernehmen; Oracle-Item-Parser/Stat-Filter nach
+  Python portieren (groß) oder als CLI/Binary nutzen.
 
 ## Entscheidungen (pragmatisch, ohne Rückfrage)
 
@@ -96,3 +126,7 @@ Originale bleiben intakt.
 3. Lizenzen der vier Projekte ohne LICENSE-Datei mit den Autoren klären.
 4. `merlin293`-Release-EXE herunterladen und Verhalten/Persistenz real prüfen
    (nur falls gewünscht; kein Quellcode vorhanden).
+5. Runde-2-Ergänzungen als optionale nächste Schritte: `shared/merged_schema.sql`
+   um Arbiter-Markt-Tabellen (`digest_markets`, `orderbook*`, `league_daily`) und
+   Exilium-Snapshots (`snapshots`, `market_lines`) erweitern; Oracle-Item-Parser
+   (EN/RU) und Stat-Filter für Preis-Check/Filter in Python nutzbar machen.

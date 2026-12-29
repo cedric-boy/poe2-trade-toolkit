@@ -11,6 +11,9 @@
 | Eryzil | **SQLite** | `poe2_trade_sniper.db` im Projektordner | Tabellen `profiles`, `listings`, `settings` + JSON-Import/Export | `poe2_trade_sniper/database.py:13,43-76`, `samples/sample_watch_profiles.json` |
 | henrypan16 | JSON-Datei | `%LOCALAPPDATA%\POE Live Monitor\data.json` bzw. `POELM_DATA_DIR` | `AppData {Searches, Volume, Muted, BringToFront, SoundFile}` | `Store.cs:8-29` |
 | Jaymes | `chrome.storage.local` | Browserprofil | nur `enabled: boolean` | `background.js:4-8`, `content.js:4` |
+| Arbiter | **2× SQLite** (ATTACH) | `DATA_DIR/user.sqlite` + `DATA_DIR/market.sqlite` (plus `secret.key`, `gamedata/`, `recipes.json`) | `user`: `capital`, `kv`, `user_meta`, `sales`, `stash_snapshots`; `market`: `digest_markets`, `orderbook`, `orderbook_history`, `league_daily`, `item_meta`, `mod_pools`, `mod_currencies`, `kv_ops`, `market_meta`, `analytics_cache`, `analytics_jobs` | `backend/app/db.py:41-175`, `migrations_user.py:251,348`, `docs/db-architecture.md` |
+| Exilium | **SQLite** | `~/.exilium/exilium.db` (`EXILIUM_DB`); Config `~/.exilium/config.json` (chmod 600) | `snapshots`, `market_lines`, `watches`, `watch_events`, `journal`, `opportunity_log`, `ingest_state`, `stash_snapshots` (Migrationen bis Version 5) | `src/storage/migrations.ts:12-137`, `src/config.ts:165` |
+| PoE2 Oracle | Disk-Caches (kein SQLite) | Cache-Dateien (`cache.rs`), CX-Stunden-JSONs, poe2scout-Cache (30 min), `oracle-data`-Paket | keine DB; Item-/Preis-Caches | `crates/trade-client/src/{cache,cx,scout}.rs` |
 
 ## 1. Appello – `chrome.storage.local`
 
@@ -172,3 +175,109 @@ enthält (nicht im Repo). Kein SQLite.
 
 Nur `enabled` (bool), gesetzt/gelesen in `background.js:4-8,13-16,21-27` und
 `content.js:4`. Keine Historie, kein Seen-Set, keine DB.
+
+## 8. Arbiter – SQLite `user.sqlite` + `market.sqlite`
+
+Zwei SQLite-Dateien in `DATA_DIR` (`backend/app/db.py`, `docs/db-architecture.md`):
+
+| Datei | Inhalt | Lebenszyklus |
+| --- | --- | --- |
+| `user.sqlite` | Nutzerdaten: `capital`, `kv`, `user_meta`; per `migrations_user.py` zusätzlich `sales` und `stash_snapshots` | bleibt erhalten, wird migriert |
+| `market.sqlite` | Markt/Operationen: `digest_markets`, `orderbook`, `orderbook_history`, `league_daily`, `item_meta`, `mod_pools`, `mod_currencies`, `kv_ops`, `market_meta`, `analytics_cache`, `analytics_jobs` | wegwerfbar, aus gebündeltem Snapshot ersetzt (gzip + `.version`, `seed_market()`) |
+
+Auszug (`backend/app/db.py`):
+
+```sql
+-- market.sqlite (per ATTACH; unqualifiziert = market)
+CREATE TABLE IF NOT EXISTS digest_markets (
+  hour INTEGER NOT NULL, league TEXT NOT NULL, market_id TEXT NOT NULL,
+  cur_a TEXT NOT NULL, cur_b TEXT NOT NULL,
+  vol_a INTEGER, vol_b INTEGER,
+  lo_stock_a INTEGER, lo_stock_b INTEGER, hi_stock_a INTEGER, hi_stock_b INTEGER,
+  lo_ratio_a INTEGER, hi_ratio_a INTEGER, lo_ratio_b INTEGER, hi_ratio_b INTEGER,
+  PRIMARY KEY (hour, league, market_id));
+CREATE TABLE IF NOT EXISTS orderbook (
+  league TEXT, have TEXT, want TEXT, fetched_at INTEGER, offers TEXT,
+  PRIMARY KEY (league, have, want));
+CREATE TABLE IF NOT EXISTS orderbook_history (
+  league TEXT, have TEXT, want TEXT, fetched_at INTEGER,
+  best_rate REAL, best_stock INTEGER, depth INTEGER);
+CREATE TABLE IF NOT EXISTS league_daily (
+  league TEXT, item_id INTEGER, day TEXT, close REAL, average REAL, volume INTEGER,
+  PRIMARY KEY (league, item_id, day));
+CREATE TABLE IF NOT EXISTS item_meta (item_id INTEGER PRIMARY KEY, name TEXT, category TEXT);
+-- dazu mod_pools(id, name, class, domain, keywords, data), mod_currencies(id, name, floor, cap),
+-- kv_ops(key, value), market_meta(key, value), analytics_cache(kind, key, computed_at, value_json),
+-- analytics_jobs(id, kind, params_json, state, enqueued_at, started_at, finished_at, error)
+```
+
+`user.sqlite` zusätzlich (`migrations_user.py:251,348`):
+
+```sql
+CREATE TABLE IF NOT EXISTS sales (
+  item_id TEXT NOT NULL, time TEXT NOT NULL, league TEXT NOT NULL,
+  price_amount REAL, price_currency TEXT, item_json TEXT NOT NULL,
+  PRIMARY KEY (item_id, time));
+CREATE TABLE IF NOT EXISTS stash_snapshots (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, league TEXT NOT NULL, at INTEGER NOT NULL,
+  exalted REAL, chaos REAL, divine REAL, hinekoras_lock REAL, mirror REAL,
+  snapshot TEXT NOT NULL);
+-- user.sqlite außerdem: capital(currency PK, qty), kv(key PK, value), user_meta(key PK, value)
+```
+
+Daneben im `DATA_DIR`: `secret.key` (entschlüsselt Session/OAuth), `gamedata/`
+(Spieldaten-Cache), `recipes.json` (Referenzdaten). Keine Secrets im Repo.
+
+## 9. Exilium – SQLite `~/.exilium/exilium.db`
+
+Pfad: `EXILIUM_DB` oder `~/.exilium/exilium.db` (`src/config.ts:165`);
+Konfiguration `~/.exilium/config.json` (Rechte 600, POESESSID optional).
+Migrationen über `PRAGMA user_version` (`src/storage/migrations.ts`, aktuell Version 5):
+
+```sql
+CREATE TABLE IF NOT EXISTS snapshots (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, game TEXT NOT NULL, league TEXT NOT NULL,
+  category TEXT NOT NULL, fetched_at TEXT NOT NULL, core_json TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS market_lines (
+  snapshot_id INTEGER NOT NULL REFERENCES snapshots(id) ON DELETE CASCADE,
+  item_id TEXT NOT NULL, name TEXT NOT NULL, primary_value REAL NOT NULL,
+  volume_primary_value REAL NOT NULL, max_volume_currency TEXT,
+  max_volume_rate REAL, sparkline_json TEXT NOT NULL, total_change REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS watches (
+  id TEXT PRIMARY KEY, game TEXT, league TEXT, kind TEXT, item_id TEXT,
+  category TEXT, threshold REAL, mode TEXT DEFAULT 'once', webhook_url TEXT,
+  created_at TEXT, active INTEGER DEFAULT 1);
+CREATE TABLE IF NOT EXISTS watch_events (
+  seq INTEGER PRIMARY KEY AUTOINCREMENT, watch_id TEXT, fired_at TEXT,
+  payload_json TEXT, dedupe_key TEXT);
+CREATE TABLE IF NOT EXISTS journal (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, opportunity_id TEXT, item_name TEXT,
+  outcome TEXT, expected_edge_pct REAL, note TEXT, recorded_at TEXT,
+  idempotency_key TEXT);
+CREATE TABLE IF NOT EXISTS opportunity_log (
+  id TEXT NOT NULL, as_of TEXT NOT NULL, detector TEXT, game TEXT, league TEXT,
+  item_id TEXT, item_name TEXT, edge REAL, direction TEXT, confidence REAL,
+  PRIMARY KEY (id, as_of));
+CREATE TABLE IF NOT EXISTS ingest_state (
+  scope TEXT PRIMARY KEY, last_fetch_at TEXT, cooldown_until TEXT);
+CREATE TABLE IF NOT EXISTS stash_snapshots (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, game TEXT, league TEXT, account TEXT,
+  taken_at TEXT, total_value REAL, items_json TEXT);
+```
+
+Zeitreihen sind `snapshots` + `market_lines` (poe.ninja); `ingest_state` teilt den
+Fetch-Takt zwischen Prozessen; `opportunity_log`/`journal` halten Signale und
+Ergebnisse fest. Keine Secrets in der DB (POESESSID nur in `config.json`).
+
+## 10. PoE2 Oracle – Disk-Caches (keine DB)
+
+Keine SQLite/Postgres-Datenbank im Projekt; Preise und Kataloge werden gecacht:
+
+- `crates/trade-client/src/cache.rs`: Disk-Cache für Trade-/Katalogdaten.
+- CX-Stunden-JSONs aus `web.poecdn.com/api/currency-exchange/poe2/<hour>`
+  (`crates/trade-client/src/cx.rs`).
+- poe2scout-Cache mit 30-min-TTL (`crates/trade-client/src/scout.rs`).
+- `oracle-data`-Paket (Spieldaten/Update), `packaging/data/` für generierte TSVs.
+
+`infisical/infisical-secret.yaml` ist ein Kubernetes-Manifest, das Secrets nur per
+Namen referenziert (keine Werte im Repo).

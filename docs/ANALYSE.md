@@ -1,6 +1,6 @@
 # Analyse je Projekt
 
-Stand: 2026-12-29, Quellcode der 7 geklonten Repos gelesen (Commits siehe
+Stand: 2026-12-29, Quellcode der 10 geklonten Repos gelesen (7 aus Runde 1, 3 aus Runde 2; Commits siehe
 [PROVENANCE.md](PROVENANCE.md)). Angaben ohne Quellcode-Bezug stammen aus den
 READMEs (entsprechend markiert).
 
@@ -228,6 +228,106 @@ READMEs (entsprechend markiert).
   `poe.kakaogames.com/trade2/*` – **nicht** den neuen Host
   `pathofexile2.com/trade/*`.
 
+## 8. Arbiter (`projects/arbiter-shazam-poe2-dashboard`)
+
+- **Sprache/Lizenz:** JavaScript (Electron/React) + Python (FastAPI), 1080 Dateien,
+  27 MB. **MIT** (© 2026 Shazambom); vendored EE2-Query MIT
+  (`desktop/src/vendor/ee2-query/LICENSE.EE2` + `NOTICE`).
+- **Architektur:** `backend/app/` (FastAPI/Sidecar): `db.py` (SQLite-Split
+  `user.sqlite` + `market.sqlite` per ATTACH, WAL), `migrations_user.py`,
+  `gateway.py` (HTTP-Gateway, Header-Rate-Limits), `arbitrage/{board,convert,deepscan,
+  graph,routes}.py`, `orderbook.py`, `digest.py`, `marketseries.py`, `movers.py`,
+  `inflation.py`, `holdscore.py`, `liquidity.py`, `recipes.py`, `modpool.py`,
+  `stratcalc.py`, `stashhistory.py`, `leaguehistory.py`. Desktop:
+  `desktop/src/trade/{engine,listings,tap,proxy,merchant,relax,uniqueprice,sales,
+  modsearch,budget,currencytab}.js`.
+- **Datenfluss:** GGG-CX-Stunden-Digest (`web.poecdn.com`) + poe2scout/poe2db/RePoE
+  → Backend-DB/Analytics; Trade-Listings kommen passiv aus der eingebetteten
+  Trade-Seite (CDP Network-Tap) → Reprice-Vergleich gegen Live-Kurse.
+- **Live-Search/Whisper/Travel:** eigener Live-Search-WS (`desktop/src/trade/engine.js`),
+  Fetch per Token, Hotkey-Travel (`Ctrl+G`/`Cmd+G`) per `POST /api/trade2/whisper`
+  mit `hideout_token` (optional `continue`); kein Auto-Buy.
+- **Rate-Limits:** `backend/app/gateway.py` (`Policy`) leitet Limits aus
+  `X-Rate-Limit-*`-Headern live ab (Sicherheitsfaktor, `headroom`, 429-Penalty inkl.
+  `Retry-After`); `desktop/src/trade/budget.js` reserviert Slots beim Backend-Gateway
+  (`/api/ratelimits/acquire|observe|hint`), damit Electron und Backend ein Budget
+  teilen; Reprice holt nur mit Headroom (5-Min-Cache).
+- **Filter:** Kernfilter sind Preis-/Währungsvergleich (Reprice-Regel `τ = 0,05`,
+  `docs/reprice-design.md`), Mod-Relaxierung (`relax.js`), Merchant-/Stash-Auswertung,
+  Arbitrage-Graph mit Gold-Kosten; kein Deal-Score wie scalpel.
+- **Speicher:** zwei SQLite-Dateien (Details: DATENBANKEN.md); `DATA_DIR` zusätzlich
+  mit `secret.key` (Session/OAuth), `gamedata/`, `recipes.json`.
+- **Reifegrad/Tests:** 99 Backend- + 373 Desktop/Frontend-Testdateien; umfangreiche
+  Docs (`docs/db-architecture.md`, `reprice-design.md`, `market-data-sources.md`,
+  `dev-notes.md`); unsignierte Builds, Login/Session für Trade/Merchant; schnelle
+  Releasefolge (183 Releases laut Bewertung).
+
+## 9. Exilium (`projects/exilium`)
+
+- **Sprache/Lizenz:** TypeScript (Node/Bun, TUI + MCP), 193 Dateien, 1,9 MB. **MIT**
+  (© 2026 andrewli8); 76 Testdateien.
+- **Architektur:** `src/sources/ninja`, `src/ingest`, `src/storage/{db,migrations,
+  snapshot-repository,watch-repository,stash-repository,journal-repository,
+  opportunity-log-repository}.ts`, `src/signals/{mean-reversion,cross-rate,change24h,
+  trade-plan,watch-eval}.ts`, `src/pricing/price-item.ts`, `src/snipe/{engine,margin,
+  reward-floor,search-budget,travel,browser-live,cdp,queue,store,catalog,league,
+  resolve-search}.ts`, `src/trade/live-search.ts`, `src/mcp` (15 Tools), `src/backtest`,
+  `src/simulate`, `src/dashboard`.
+- **Datenfluss:** poe.ninja-Snapshots → SQLite (`snapshots`, `market_lines`,
+  `opportunity_log`, `ingest_state`, …) → Signale/Margin; Snipe: Better-Trading-Exporte/
+  URLs → Seed + Live-Hits; Browser-Live liest Listing-Payloads aus der eigenen
+  Chrome-Seite (CDP, spart eigene API-Calls).
+- **Live/Whisper/Travel:** `exilium live <url>`: Live-WS
+  (`wss://www.pathofexile.com/api/trade2/live/…`), **kopiert den Whisper ins
+  Clipboard** (sendet nie selbst); `exilium snipe`: Queue, Seeds, Margin-Alerts;
+  Enter klickt im wiederverwendeten Chrome-Tab „Travel to Hideout“ (CDP), kein
+  Auto-Zustimmen.
+- **Rate-Limits:** `src/snipe/search-budget.ts` – clientseitige Suchfenster
+  `{5/10 s, 10/60 s, 40/300 s}` unter der Trade-Policy mit Headroom für Hand-Suchen.
+- **Filter/Margin:** `margin.ts` (`assessMargin`, `assessMarginAgainstFloor`,
+  `passesMarginGate`), `reward-floor.ts` (Such-Boden über die live eingeloggte Seite,
+  10-min-Cache), `pricecheck` aus Item-Text, Signale (Mean-Reversion, Cross-Rate,
+  Trade-Plan, Change 24h).
+- **Speicher:** SQLite `~/.exilium/exilium.db` (Details: DATENBANKEN.md);
+  POESESSID in `~/.exilium/config.json` (Rechte 600; nur für `stash`/`live`/Snipe).
+- **Reifegrad:** 0★, 18 Releases, Push 2026-11-22; Docs/PRD; unterstützt zusätzlich
+  PoE1 (`EXILIUM_GAME=poe2` für PoE2).
+
+## 10. PoE2 Oracle (`projects/poe2-oracle`)
+
+- **Sprache/Lizenz:** Rust/Tauri (Windows), Workspace mit 11 Crates, 713 Dateien,
+  17 MB (ohne `.git`). **MIT OR Apache-2.0** (© 2026 mttzzz) + NOTICE-Dateien
+  (`crates/item-parser/data/NOTICE`, `crates/trade-client/data/NOTICE`,
+  `crates/stat-filters/data/NOTICE`, `crates/poe2-oracle/assets/data/NOTICE`).
+- **Architektur:** `crates/item-parser` (EN/RU-Item-Text: `stat-matchers-*.tsv`,
+  `modifiers.rs`, `roll.rs`, `properties.rs`, `catalog_match.rs`, `categories.rs`),
+  `crates/stat-filters` (`mod-tiers.tsv`, `pseudo.rs`, `tiers.rs`, `weighted.rs`,
+  `better.rs`, `profile.rs`), `crates/trade-client` (`account.rs`, `cache.rs`,
+  `catalog.rs`, `cx.rs`, `private_leagues.rs`, `rate_limit.rs`, `rates.rs`,
+  `scout.rs`, `whisper.rs`), dazu `poe2-domain`, `oracle-data`, `oracle-protocol`,
+  `oracle-web`, `auto-update`, `release-sign`, `item-synth`.
+- **Datenfluss:** Zwischenablage-Item-Text → Parser → Suchfilter (Stat/Tier/Pseudo)
+  → Trade2 `search`/`fetch` mit Header-Rate-Limiter → Panel; CX-Kurse aus
+  `web.poecdn.com/api/currency-exchange/poe2/<hour>` (3-Volumen-Fenster,
+  Liquiditäts-Schwelle 20 in `cx.rs`) + poe2scout; optionale Session →
+  `whisper.rs` (`POST /api/trade2/whisper` mit `hideout_token`/`continue`;
+  Token-TTL 300 s).
+- **Filter:** Stat-basierte Trade-Filter statt Mod-Text-Matching (Pseudo-Resistenzen,
+  Tier-Gewichte, Waffen-DPS, Profil-/Ranking-Logik) – deutlich reicher als
+  `shared/poe2_toolkit/filters.py`.
+- **Rate-Limit:** `trade-client/src/rate_limit.rs` – Header-basiert
+  (`X-Rate-Limit-<Rule>`, `-State`, `Retry-After`), getrennte Limiter pro
+  Endpunkt-Familie, 429 sperrt die gesamte IP; Header live verifiziert 2026-09-22;
+  bereits eine Anfrage unter der Kappungsgrenze (`hits + 1 >= cap`) wartet ein
+  volles Fenster (Überlauf kostet Minuten).
+- **Live/WS/Travel/Whisper:** kein Live-WS; Travel/Whisper-Buttons nur auf Klick
+  (Session nötig); `Action::offered` wählt Travel vs. Whisper je Listing.
+- **Speicher:** keine DB; Disk-Caches (`cache.rs`, CX-Stunden-JSONs, poe2scout
+  30-min-Cache), `oracle-data`-Datenpaket/Update.
+- **Reifegrad/Tests:** 10★, 62 Releases, Push 2026-12-29, 174 Testdateien (inkl.
+  Fixtures), Changelog/Guide; Windows-only, unsignierter Installer, optionale
+  Telemetrie/Update-Checks. (Tests in diesem Lauf nicht ausgeführt.)
+
 ## Querschnitt: Wie die Projekte Live-Search/Whisper/Travel lösen
 
 | Ansatz | Projekte | Beleg |
@@ -239,3 +339,6 @@ READMEs (entsprechend markiert).
 | Nur DOM-Beobachtung | Jaymes | `content.js:74-85` |
 | Host-Trade-API (kein WS) | scalpel-deals | `src/host-trade.ts`, `monitor.ts` |
 | REST-Polling read-only | Eryzil | `poe2_trade_sniper/trade_client.py:125-220` |
+| Eigener Live-Search-WS + Hotkey-Travel/Reprice | Arbiter | `desktop/src/trade/engine.js`, `hotkey.js`, `budget.js`; `docs/reprice-design.md` |
+| Live-WS + Clipboard-Whisper, Snipe-Queue + CDP-Travel | Exilium | `src/trade/live-search.ts`, `src/snipe/{search-budget,margin,travel,browser-live,cdp}.ts` |
+| Kein Live-WS; Item-Text-Parser + Stat-Filter + Klick-Buttons | PoE2 Oracle | `crates/item-parser`, `crates/stat-filters`, `crates/trade-client/src/{rate_limit,whisper}.rs` |
