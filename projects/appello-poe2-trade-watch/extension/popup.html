@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <h1>Appello POE2 Trade Watch <span class="ver">v0.3.0</span></h1>
+
+  <div class="statusbar" id="status">loading…</div>
+
+  <div class="card">
+    <label class="toggle"><input type="checkbox" id="enabled" /> Watching (arm)</label>
+    <label class="toggle"><input type="checkbox" id="autoTeleport" /> Auto-teleport <span class="muted">(off = dry-run)</span></label>
+    <label class="toggle"><input type="checkbox" id="autoContinue" /> In-demand: send the <code>continue</code> step automatically</label>
+    <label class="toggle"><input type="checkbox" id="sound" /> Sound cue when a teleport fires (or fails)</label>
+    <label class="toggle"><input type="checkbox" id="soundDryRun" /> Sound cue on a dry-run match (soft blip)</label>
+  </div>
+
+  <div class="card grid">
+    <label>Cooldown (s)<input type="number" id="cooldown" min="0" step="1" /></label>
+    <label>Poll every (s)<input type="number" id="poll" min="3" step="0.5" /></label>
+  </div>
+
+  <div class="card">
+    <div class="sub">Price caps — blank = no cap (enables per-currency limit)</div>
+    <div class="grid3">
+      <label>chaos<input type="number" id="capChaos" min="0" step="1" placeholder="∞" /></label>
+      <label>divine<input type="number" id="capDivine" min="0" step="0.1" placeholder="∞" /></label>
+      <label>exalted<input type="number" id="capExalted" min="0" step="1" placeholder="∞" /></label>
+    </div>
+    <div class="sub" style="margin-top:6px">Excluded accounts (one per line, name or name#tag)</div>
+    <textarea id="excludeAccounts" rows="2" placeholder="MyOwnAccount#1234"></textarea>
+  </div>
+
+  <div class="actions">
+    <button id="openTrade">Open trade2</button>
+    <button id="forcePoll">Poll now</button>
+    <button id="reset">Reset session</button>
+    <button id="testSound">Test sound</button>
+    <button id="clearLog">Clear log</button>
+  </div>
+
+  <div class="sub" id="watchInfo"></div>
+  <div id="log"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

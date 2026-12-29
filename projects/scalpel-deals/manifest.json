@@ -1,0 +1,11 @@
+{
+  "manifestVersion": 1,
+  "id": "scalpel-deals",
+  "version": "0.1.0",
+  "name": "Listing Watch",
+  "description": "PoE2 trade monitor that flags underpriced listings. Alerts only — never auto-whispers or buys.",
+  "author": "eniner",
+  "homepage": "https://github.com/eniner/scalpel-deals",
+  "scalpelMinVersion": ">=0.9.16-rc1",
+  "poeVersions": [2]
+}

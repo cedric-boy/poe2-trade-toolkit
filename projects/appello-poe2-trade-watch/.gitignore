@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.verify/
+.ext-e2e/
+.ext-test/
+.profile-e2e/
+.profile-test/
+.profile-test2/
+.profile-test3/
+.profile-dist/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,87 @@
+Appello POE2 Trade Watch 0.3.0
+==============================
+
+Watches a Path of Exile 2 trade search tab and automatically sends the
+"Travel to Hideout" request when a new listing matches your filters.
+Plays a chime when it fires.
+
+Works in Brave and Chrome (Chromium, Manifest V3). Windows / macOS / Linux.
+
+
+INSTALL (2 minutes)
+-------------------
+
+1. Unzip this folder somewhere permanent (not Downloads if you clean it).
+   Keep the folder as it is - the extension needs all files in it.
+
+2. Brave:  open  brave://extensions
+   Chrome: open  chrome://extensions
+
+3. Turn on "Developer mode" (top-right toggle).
+
+4. Click "Load unpacked" and select the unzipped folder
+   (the one containing manifest.json).
+
+5. Pin the extension (puzzle-piece icon in the toolbar -> pin).
+   The badge shows a green count of captured events / activity.
+
+
+USE
+---
+
+1. Open pathofexile2.com/trade in the same browser, log in there if asked and
+   open your search (e.g. Instant Buyout / "securable") with the filters you
+   want, press Search. Keep the tab open.
+   >>> Use pathofexile2.com: Live Search (the fast WebSocket push) only works
+   on the new host. The old www.pathofexile.com/trade2 site still works with
+   this extension but gets slower polling only.
+
+2. Bottom-right of the trade page: the HUD badge  "POE2-Watch - OFF [ ]".
+   Tick the checkbox to arm  ->  DRY-RUN (default, does not touch the game).
+
+3. Click the extension icon to see the popup:
+   - Activity log: first entry "baseline", then "would-teleport" (item, price,
+     account) or "skip (reason)" for every new listing.
+   - Tune: cooldown (s), poll interval (s), price caps per currency,
+     excluded accounts.
+   - Test sound button plays the teleport chime.
+
+4. When the dry-run log looks right: tick "Auto-teleport".
+   The badge turns ARMED (green).
+   Be in game: character in town or hideout, SAME account as the browser
+   session, character level 25+, not SSF. Instant-buyout listings only
+   (those have a "Travel to Hideout" button on the site).
+
+5. The log shows "whisper -> success" and you hear the chime and travel.
+   If the listing is "in demand" GGG answers with a continue token and the
+   extension sends the second step automatically ("whisper-continue").
+
+
+MODES
+-----
+OFF        arm checkbox unticked - no polling
+DRY-RUN    polls, evaluates filters, logs only - never teleports
+ARMED      auto-teleport on - sends the site's own travel request on a match
+
+
+RATE LIMITS - IMPORTANT
+-----------------------
+GGG limits the search API per account AND per IP (15 searches / 60 s).
+The extension caps itself at 9 searches/min, polls once per unique search even
+with several tabs open, and slows down from the x-rate-limit-* headers.
+If the popup status shows "rate-limited Ns": wait it out and do NOT press the
+site's Search button repeatedly - each extra request resets the penalty and the
+site's own search fails too while it lasts. Keep "Poll every" at 6 s or more.
+
+
+NOTES
+-----
+- The live-search WebSocket on the site may not work in your browser; this
+  extension does not need it (it polls the REST search endpoint itself).
+- Nothing leaves your browser: no analytics, no remote server, no logging of
+  tokens. Settings/log/seen ids stay in local extension storage.
+- The hideout_token / whisper_token is used once per listing and never stored.
+- Unofficial tool. Not affiliated with or endorsed by Grinding Gear Games.
+  Automating trade actions is a grey area under GGG's rules - use at your
+  own risk, keep the cooldown reasonable, do not run multiple accounts.
+- To remove: brave://extensions -> Remove.

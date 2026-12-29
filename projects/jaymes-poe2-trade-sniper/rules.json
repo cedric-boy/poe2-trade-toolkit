@@ -1,0 +1,11 @@
+[
+  {
+    "id": 2,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "/gen/image/",
+      "resourceTypes": ["image"]
+    }
+  }
+]

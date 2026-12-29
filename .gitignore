@@ -1,0 +1,28 @@
+# Secrets / runtime files (never commit)
+.env
+.env.*
+poe_bot_data.json
+error.log
+*.session
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Node / builds
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

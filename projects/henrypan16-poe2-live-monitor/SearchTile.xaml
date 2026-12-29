@@ -1,0 +1,30 @@
+<UserControl x:Class="PoeLiveMonitor.SearchTile"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:wv="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+             Padding="4">
+  <!-- The WebView is a native window drawn over WPF content, so the alert effect lives in the frame around it. -->
+  <Border BorderThickness="5" CornerRadius="5" Background="{StaticResource Panel}">
+    <Border.BorderBrush><SolidColorBrush x:Name="FrameBrush" Color="#3A342B"/></Border.BorderBrush>
+    <DockPanel>
+      <Border x:Name="Header" DockPanel.Dock="Top" Padding="8,2,2,2" MouseLeftButtonUp="Header_Click">
+        <Border.Background><SolidColorBrush x:Name="HeaderBrush" Color="#1E1B17"/></Border.Background>
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button Style="{StaticResource Icon}" Content="&#xE72C;" ToolTip="Reload" AutomationProperties.Name="Reload" Click="Reload_Click"/>
+            <Button Style="{StaticResource Icon}" Content="&#xE74E;" ToolTip="Save this search" AutomationProperties.Name="Save search" Click="Save_Click"/>
+            <Button x:Name="SizeButton" Style="{StaticResource Icon}" Click="Size_Click"/>
+            <Button Style="{StaticResource Icon}" Content="&#xE711;" ToolTip="Close" AutomationProperties.Name="Close search" Click="Close_Click"/>
+          </StackPanel>
+          <Ellipse x:Name="Dot" Width="9" Height="9" Margin="0,0,7,0"/>
+          <Button x:Name="Badge" DockPanel.Dock="Right" Visibility="Collapsed" Style="{StaticResource Primary}"
+                  Padding="7,1" FontSize="11" Margin="4,0" ToolTip="Clear this alert" Click="Badge_Click"/>
+          <TextBlock x:Name="Label" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Text}">
+            <Run x:Name="NameRun" FontWeight="SemiBold"/><Run Text="  "/><Run x:Name="StatusRun" Foreground="{StaticResource Muted}" FontSize="11"/>
+          </TextBlock>
+        </DockPanel>
+      </Border>
+      <wv:WebView2 x:Name="Web"/>
+    </DockPanel>
+  </Border>
+</UserControl>

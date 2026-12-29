@@ -1,0 +1,30 @@
+# Build output
+bin/
+obj/
+publish/
+artifacts/
+
+# Editor and user files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# WebView2 browser profile (holds logins), if the app is ever run with its data in the project
+*.WebView2/
+WebView2/
+
+# Logs and test results
+*.log
+*.binlog
+TestResults/
+
+# Packages and secrets
+*.nupkg
+.env
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store

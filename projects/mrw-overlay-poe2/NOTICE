@@ -1,0 +1,78 @@
+NOTICE
+======
+
+The source code in this repository is licensed under the MIT Licence; see
+LICENSE. The following files are not, and the MIT Licence does not extend to
+them:
+
+internal/gamesounds/files/*.mp3
+    The 26 item filter alert sounds of Path of Exile 2. These are the game's
+    own audio assets and belong to Grinding Gear Games. They are included so
+    that a player can hear which alert sound a rule is about to use, before
+    putting that rule in their filter. The application never plays them during
+    play: the generated filter contains PlayAlertSound, and in game the game
+    plays its own audio.
+
+frontend/public/craft/data/*
+    Modifier pools, weights and tiers, essence and currency rules for the
+    supported item classes, taken from poe2db.tw (see
+    frontend/public/craft/data/manifest.json for the exact pages and when
+    they were fetched) and reduced by build/craft/build_data.py. poe2db.tw
+    publishes this data under CC BY-NC-SA 3.0
+    (https://creativecommons.org/licenses/by-nc-sa/3.0/); these files are
+    shared under the same licence, not under the MIT licence of the code (see
+    frontend/public/craft/data/LICENSE.txt). The underlying game data belongs
+    to Grinding Gear Games; the compilation is poe2db.tw's.
+
+    Two files there come from elsewhere: bases.json (base item defences,
+    weapon numbers and requirements) is built from RePoE's base_items
+    (https://repoe-fork.github.io/poe2/), and the spawn weights of the rune
+    modifier pools (Marksman, Decay, Berserking, Chronomancy, Soul,
+    Destruction; build/craft/special-weights.json) are taken from Craft of
+    Exile (https://www.craftofexile.com). Those weights were measured by
+    Krakenbul and the Prohibited Library Discord; the credit is theirs.
+
+internal/overlay/data/runeshape.json
+    Expedition's Runeshape Combinations recipes (each reward, its count and
+    the runes that make it), taken from
+    https://poe2db.tw/us/Runeshape_Combinations and reduced by
+    build/expedition/build_recipes.py; the file records when it was built.
+    poe2db.tw publishes this data under CC BY-NC-SA 3.0
+    (https://creativecommons.org/licenses/by-nc-sa/3.0/); the file is shared
+    under the same licence, not under the MIT licence of the code. The
+    underlying game data belongs to Grinding Gear Games; the compilation is
+    poe2db.tw's.
+
+frontend/public/craft/assets/fonts/*
+    Cinzel, under the SIL Open Font License; see Cinzel-LICENSE.txt beside
+    the font files.
+
+internal/overlay/data/locale/*.json
+    Game-language tables for reading items copied from a non-English game
+    client (item, unique and gem names with their English names, and the
+    item text's fixed words), reduced by build/locale/build_locale.py from
+    the data of Exiled Exchange 2 (https://github.com/Kvan7/Exiled-Exchange-2),
+    which is under the MIT licence: Copyright (c) 2020 Alexander Drozdov. The
+    underlying game text belongs to Grinding Gear Games.
+
+internal/campaign/guide.json
+    The campaign notes are based on the zone and act notes of Path of Levelling
+    2 (https://github.com/Kami-Guru/path-of-levelling-2), which is under the
+    MIT licence: Copyright (c) 2025 Jared Andre Rabie; see
+    internal/campaign/LICENSE.path-of-levelling-2. Area ids and names are the
+    ones the game writes in its log.
+
+internal/pob/assets/pob.zip (not kept in the repository; made by build/pob)
+    The files of Path of Building Community for Path of Exile 2
+    (https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), which
+    the build comparison runs on the player's PC without a window. Path of
+    Building is under the MIT licence: Copyright (c) 2016 David Gowor. The
+    archive includes LuaJIT (MIT licence, Copyright (C) 2005-2015 Mike Pall)
+    and the other components listed in Path of Building's LICENSE.md, which
+    is packed with the files and unpacked beside them. The game data inside
+    it belongs to Grinding Gear Games.
+
+    Path of Exile and Path of Exile 2 are trademarks of Grinding Gear Games.
+    This project is not affiliated with, endorsed by, or sponsored by Grinding
+    Gear Games. If Grinding Gear Games would rather these files were not
+    distributed here, open an issue and they will be removed.

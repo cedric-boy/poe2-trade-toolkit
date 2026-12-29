@@ -1,0 +1,282 @@
+[
+ {
+  "id": "892b0bc7abb6643262cc05e681742f316dd77b0ecc1ee4810b2f8f9ba86c2bb0",
+  "listing": {
+   "method": "psapi",
+   "indexed": "2026-12-27T01:24:59Z",
+   "price": {
+    "type": "~b/o",
+    "amount": 15,
+    "currency": "chaos"
+   },
+   "fee": 10879,
+   "account": {
+    "name": "shift0r#2041",
+    "online": null
+   },
+   "stash": {
+    "name": "6",
+    "x": 11,
+    "y": 11
+   }
+  },
+  "item": {
+   "name": "Megalomaniac",
+   "typeLine": "Diamond",
+   "baseType": "Diamond",
+   "rarity": "Unique"
+  }
+ },
+ {
+  "id": "4a0e30cf309b34fe1c9cc0ba11a81ef09fbf365bca2460af286302d92d4d36bc",
+  "listing": {
+   "method": "psapi",
+   "indexed": "2026-12-26T20:50:01Z",
+   "price": {
+    "type": "~b/o",
+    "amount": 21,
+    "currency": "chaos"
+   },
+   "fee": 10879,
+   "account": {
+    "name": "ValsaVespa#5641",
+    "online": null
+   },
+   "stash": {
+    "name": "5",
+    "x": 0,
+    "y": 11
+   }
+  },
+  "item": {
+   "name": "Megalomaniac",
+   "typeLine": "Diamond",
+   "baseType": "Diamond",
+   "rarity": "Unique"
+  }
+ },
+ {
+  "id": "177b3cb754ba7f18fa16cc27d1e987d366444c08bb5bbe8da74e0073f01e9e1c",
+  "listing": {
+   "method": "psapi",
+   "indexed": "2026-12-24T15:23:36Z",
+   "price": {
+    "type": "~b/o",
+    "amount": 1,
+    "currency": "divine"
+   },
+   "fee": 10879,
+   "account": {
+    "name": "1n0r#2583",
+    "online": null
+   },
+   "stash": {
+    "name": "5",
+    "x": 10,
+    "y": 6
+   }
+  },
+  "item": {
+   "name": "Megalomaniac",
+   "typeLine": "Diamond",
+   "baseType": "Diamond",
+   "rarity": "Unique"
+  }
+ },
+ {
+  "id": "a3039aaf0e9c11abee4bd5be89cff189f7f11a95a97b4bf79eba879b6f3b1bfe",
+  "listing": {
+   "method": "psapi",
+   "indexed": "2026-12-26T20:16:49Z",
+   "price": {
+    "type": "~b/o",
+    "amount": 1,
+    "currency": "divine"
+   },
+   "fee": 10879,
+   "account": {
+    "name": "pesty62942#1998",
+    "online": null
+   },
+   "stash": {
+    "name": "5",
+    "x": 10,
+    "y": 0
+   }
+  },
+  "item": {
+   "name": "Megalomaniac",
+   "typeLine": "Diamond",
+   "baseType": "Diamond",
+   "rarity": "Unique"
+  }
+ },
+ {
+  "id": "17ef8b8063e2c472ad16d9ce7e1c1ee62cb678c597ddd41494e165f16bab4d7a",
+  "listing": {
+   "method": "psapi",
+   "indexed": "2026-12-26T12:27:28Z",
+   "price": {
+    "type": "~b/o",
+    "amount": 1,
+    "currency": "divine"
+   },
+   "fee": 10879,
+   "account": {
+    "name": "otobone#1404",
+    "online": null
+   },
+   "stash": {
+    "name": "17",
+    "x": 4,
+    "y": 4
+   }
+  },
+  "item": {
+   "name": "Megalomaniac",
+   "typeLine": "Diamond",
+   "baseType": "Diamond",
+   "rarity": "Unique"
+  }
+ },
+ {
+  "id": "7839cbc40cec1295a4841b35a3eca66124103a1e34da09fcce7a288ba57de52d",
+  "listing": {
+   "method": "psapi",
+   "indexed": "2026-12-26T15:45:54Z",
+   "price": {
+    "type": "~b/o",
+    "amount": 1,
+    "currency": "divine"
+   },
+   "fee": 10879,
+   "account": {
+    "name": "themadpriest193#6585",
+    "online": null
+   },
+   "stash": {
+    "name": "9",
+    "x": 1,
+    "y": 11
+   }
+  },
+  "item": {
+   "name": "Megalomaniac",
+   "typeLine": "Diamond",
+   "baseType": "Diamond",
+   "rarity": "Unique"
+  }
+ },
+ {
+  "id": "4e8f1c85f638e490da439dd31526ab11fd6426976ec0e0d347c0ee977e696137",
+  "listing": {
+   "method": "psapi",
+   "indexed": "2026-12-26T20:23:02Z",
+   "price": {
+    "type": "~b/o",
+    "amount": 1,
+    "currency": "divine"
+   },
+   "fee": 10879,
+   "account": {
+    "name": "rank#6522",
+    "online": null
+   },
+   "stash": {
+    "name": "9",
+    "x": 0,
+    "y": 1
+   }
+  },
+  "item": {
+   "name": "Megalomaniac",
+   "typeLine": "Diamond",
+   "baseType": "Diamond",
+   "rarity": "Unique"
+  }
+ },
+ {
+  "id": "1351ba6ae27b42536e9d333abfe9bf39d0a547fd321cef2dcb26fd4e7fd089d3",
+  "listing": {
+   "method": "psapi",
+   "indexed": "2026-12-26T00:23:57Z",
+   "price": {
+    "type": "~b/o",
+    "amount": 1,
+    "currency": "divine"
+   },
+   "fee": 10879,
+   "account": {
+    "name": "CATRİNELCHAVO#2451",
+    "online": null
+   },
+   "stash": {
+    "name": "3",
+    "x": 0,
+    "y": 4
+   }
+  },
+  "item": {
+   "name": "Megalomaniac",
+   "typeLine": "Diamond",
+   "baseType": "Diamond",
+   "rarity": "Unique"
+  }
+ },
+ {
+  "id": "bceef6d448207a4d89aeb69c8a54730703889e1501ca3151b4b023b48f566d55",
+  "listing": {
+   "method": "psapi",
+   "indexed": "2026-12-26T13:55:35Z",
+   "price": {
+    "type": "~b/o",
+    "amount": 1,
+    "currency": "divine"
+   },
+   "fee": 10879,
+   "account": {
+    "name": "1073750028#9876",
+    "online": null
+   },
+   "stash": {
+    "name": "5",
+    "x": 2,
+    "y": 0
+   }
+  },
+  "item": {
+   "name": "Megalomaniac",
+   "typeLine": "Diamond",
+   "baseType": "Diamond",
+   "rarity": "Unique"
+  }
+ },
+ {
+  "id": "4b40ef9b587162c40aa17d14ae0579a11bbf02855d979a5c66ba032953050f88",
+  "listing": {
+   "method": "psapi",
+   "indexed": "2026-12-27T00:25:09Z",
+   "price": {
+    "type": "~b/o",
+    "amount": 1,
+    "currency": "divine"
+   },
+   "fee": 10879,
+   "account": {
+    "name": "boroman14#0951",
+    "online": null
+   },
+   "stash": {
+    "name": "6",
+    "x": 2,
+    "y": 11
+   }
+  },
+  "item": {
+   "name": "Megalomaniac",
+   "typeLine": "Diamond",
+   "baseType": "Diamond",
+   "rarity": "Unique"
+  }
+ }
+]

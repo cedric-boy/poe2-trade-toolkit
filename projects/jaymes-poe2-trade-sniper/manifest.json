@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "PoE2 Trade Sniper",
+  "version": "1.5.1",
+  "description": "Strips the trade page to bare bones, blocks unnecessary network requests, and makes Travel to Hideout impossible to miss.",
+  "permissions": ["storage", "activeTab", "declarativeNetRequest"],
+  "action": {},
+  "background": {
+    "service_worker": "background.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "trade_blocker",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.pathofexile.com/trade2/*",
+        "https://br.pathofexile.com/trade2/*",
+        "https://ru.pathofexile.com/trade2/*",
+        "https://th.pathofexile.com/trade2/*",
+        "https://de.pathofexile.com/trade2/*",
+        "https://fr.pathofexile.com/trade2/*",
+        "https://es.pathofexile.com/trade2/*",
+        "https://jp.pathofexile.com/trade2/*",
+        "https://poe.kakaogames.com/trade2/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {}
+}

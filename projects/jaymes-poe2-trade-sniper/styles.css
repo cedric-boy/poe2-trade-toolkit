@@ -1,0 +1,131 @@
+/* All rules gated behind html.sniper-enabled so the page
+   is completely untouched when the extension is toggled off. */
+
+/* === STRIP THE PAGE === */
+
+html.sniper-enabled .wrapper > .logo,
+html.sniper-enabled .wrapper > .linkBack,
+html.sniper-enabled .wrapper > .language-select,
+html.sniper-enabled .news-banner,
+html.sniper-enabled .wrapper > .clear,
+html.sniper-enabled footer,
+html.sniper-enabled .top-bar-last-realm-label,
+html.sniper-enabled .top-bar-last-realm {
+  display: none !important;
+}
+
+html.sniper-enabled #statusBar {
+  padding: 2px 10px !important;
+  font-size: 11px !important;
+  min-height: 0 !important;
+}
+
+html.sniper-enabled #trade {
+  padding: 4px 0 !important;
+}
+
+html.sniper-enabled body {
+  background: #0a0a0e !important;
+  background-image: none !important;
+}
+html.sniper-enabled .wrapper {
+  background-image: none !important;
+}
+
+/* === RESULTS: MAKE TRAVEL BUTTON HUGE === */
+
+html.sniper-enabled .resultset .row {
+  margin-bottom: 6px !important;
+  position: relative;
+}
+
+html.sniper-enabled .resultset .row .direct-btn {
+  font-size: 18px !important;
+  font-weight: bold !important;
+  padding: 14px 28px !important;
+  background: #2a7d2a !important;
+  border: 3px solid #4cff4c !important;
+  color: #fff !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  cursor: pointer !important;
+  min-width: 220px !important;
+}
+
+html.sniper-enabled .resultset .row .direct-btn:hover {
+  background: #3aad3a !important;
+  border-color: #7fff7f !important;
+}
+
+/* === LIVE SEARCH: NEW RESULTS FLASH === */
+
+html.sniper-enabled .resultset .row.sniper-new {
+  animation: sniper-flash 1.5s ease-out !important;
+}
+
+@keyframes sniper-flash {
+  0%   { outline: 4px solid #ff0; outline-offset: 2px; background: rgba(255, 255, 0, 0.15); }
+  100% { outline: 4px solid transparent; outline-offset: 2px; background: transparent; }
+}
+
+/* === POPUP / CONFIRMATION DIALOG === */
+
+html.sniper-enabled .popup-manager .popup .btn,
+html.sniper-enabled .popup-manager .modal .btn,
+html.sniper-enabled .popup-manager button {
+  font-size: 18px !important;
+  font-weight: bold !important;
+  padding: 14px 28px !important;
+  min-width: 200px !important;
+  margin: 8px !important;
+}
+
+html.sniper-enabled .popup-manager .popup .btn-primary,
+html.sniper-enabled .popup-manager .popup .btn-default:first-child,
+html.sniper-enabled .popup-manager .modal .btn-primary,
+html.sniper-enabled .popup-manager button.btn-primary {
+  background: #2a7d2a !important;
+  border: 3px solid #4cff4c !important;
+  color: #fff !important;
+}
+
+html.sniper-enabled .popup-manager .popup .btn-primary:hover,
+html.sniper-enabled .popup-manager .popup .btn-default:first-child:hover,
+html.sniper-enabled .popup-manager .modal .btn-primary:hover {
+  background: #3aad3a !important;
+}
+
+html.sniper-enabled .popup-manager .popup,
+html.sniper-enabled .popup-manager .modal-dialog {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 99999 !important;
+  min-width: 400px !important;
+  background: #1a1a2e !important;
+  border: 2px solid #4cff4c !important;
+  padding: 20px !important;
+  border-radius: 8px !important;
+}
+
+/* === ACTIVATE LIVE SEARCH BUTTON === */
+
+html.sniper-enabled .livesearch-btn {
+  font-size: 15px !important;
+  font-weight: bold !important;
+  padding: 10px 24px !important;
+  background: #1a5276 !important;
+  border: 2px solid #3498db !important;
+  color: #fff !important;
+}
+
+html.sniper-enabled .livesearch-btn:hover {
+  background: #2471a3 !important;
+}
+
+html.sniper-enabled .livesearch-btn.active,
+html.sniper-enabled .livesearch-btn.live {
+  background: #7d2a2a !important;
+  border-color: #ff4c4c !important;
+}

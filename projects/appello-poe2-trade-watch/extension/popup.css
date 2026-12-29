@@ -1,0 +1,46 @@
+* { box-sizing: border-box; }
+body {
+  width: 380px;
+  margin: 0;
+  padding: 10px 12px 12px;
+  font: 12.5px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #14161a;
+  color: #e8eaed;
+}
+h1 { font-size: 14px; margin: 0 0 8px; }
+.ver { color: #6b7481; font-weight: 400; font-size: 11px; }
+.statusbar {
+  border-radius: 6px; padding: 6px 9px; margin-bottom: 8px; font-weight: 600; font-size: 12px;
+  background: #232830; color: #c7d0db;
+}
+.statusbar.off { background: #232830; color: #9aa4b2; }
+.statusbar.dry { background: #3a3320; color: #f0c674; }
+.statusbar.armed { background: #1f3a26; color: #7ee08a; }
+.card { background: #1b1f26; border-radius: 6px; padding: 8px 9px; margin-bottom: 8px; }
+.toggle { display: flex; flex-direction: row; align-items: center; gap: 7px; padding: 2px 0; cursor: pointer; user-select: none; color: #c7d0db; font-size: 12px; }
+.toggle input { accent-color: #2d6cdf; margin: 0; }
+.muted { color: #9aa4b2; }
+code { background: #232830; padding: 0 3px; border-radius: 3px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+label { display: flex; flex-direction: column; gap: 3px; color: #9aa4b2; font-size: 11px; }
+input[type="number"], textarea {
+  font: inherit; color: #e8eaed; background: #232830; border: 1px solid #3a424e;
+  border-radius: 4px; padding: 4px 6px; width: 100%;
+}
+textarea { resize: vertical; font-size: 11.5px; }
+.sub { color: #9aa4b2; font-size: 11px; margin-bottom: 3px; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+button {
+  flex: 1 1 auto; padding: 5px 8px; font: inherit; font-size: 11.5px; color: #e8eaed;
+  background: #2a303a; border: 1px solid #3a424e; border-radius: 5px; cursor: pointer;
+}
+button:hover { background: #333b47; }
+#log { max-height: 180px; overflow: auto; }
+.logrow { display: flex; gap: 5px; padding: 2px 0; font-size: 11px; border-bottom: 1px solid #1f242c; }
+.logrow .t { color: #6b7481; flex: 0 0 auto; }
+.logrow .k { color: #9fc3ff; flex: 0 0 auto; min-width: 62px; }
+.logrow .m { color: #c7d0db; overflow-wrap: anywhere; }
+.logrow.would-teleport .k, .logrow.whisper .k, .logrow.whisper-continue .k { color: #7ee08a; }
+.logrow.skip .k, .logrow.cooldown-skip .k, .logrow.rate-limited .k, .logrow.poll-fail .k, .logrow.whisper-error .k { color: #f0c674; }
+.logrow.whisper-error .k, .logrow.not-logged-in .k { color: #ff8f80; }

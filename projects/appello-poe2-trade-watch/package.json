@@ -1,0 +1,18 @@
+{
+  "name": "appello-poe2-trade-watch",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Appello POE2 Trade Watch — auto Travel to Hideout for Path of Exile 2 trade searches (Brave/Chrome MV3 extension)",
+  "scripts": {
+    "test": "node tests/filter.test.mjs && node tests/e2e.test.mjs",
+    "test:filter": "node tests/filter.test.mjs",
+    "test:e2e": "node tests/e2e.test.mjs",
+    "build": "node tools/build-dist.mjs",
+    "icons": "node tools/make-icons.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0",
+    "ws": "^8.18.0"
+  }
+}

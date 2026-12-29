@@ -1,0 +1,7 @@
+<Window x:Class="PoeLiveMonitor.ToastWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="POE Live Monitor alerts" Width="340" SizeToContent="Height" WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent" Topmost="True" ShowInTaskbar="False" ShowActivated="False" Focusable="False">
+  <StackPanel x:Name="Items"/>
+</Window>

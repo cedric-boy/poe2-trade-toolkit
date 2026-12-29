@@ -1,0 +1,47 @@
+<Window x:Class="PoeLiveMonitor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:PoeLiveMonitor"
+        Title="POE Live Monitor" Width="1440" Height="900" MinWidth="800" MinHeight="500"
+        WindowState="Maximized" Background="{StaticResource Bg}" Foreground="{StaticResource Text}"
+        Activated="Window_Activated" Closed="Window_Closed">
+  <DockPanel>
+    <Border DockPanel.Dock="Left" Width="230" Background="{StaticResource Panel}" Padding="12">
+      <DockPanel>
+        <Button DockPanel.Dock="Top" x:Name="NewButton" Style="{StaticResource Primary}" Content="New search" Click="New_Click"/>
+        <Button DockPanel.Dock="Top" x:Name="AddUrlButton" Content="Add from URL" Margin="0,6,0,0" Click="AddUrl_Click"/>
+        <TextBlock DockPanel.Dock="Top" x:Name="CountText" Foreground="{StaticResource Muted}" FontSize="11" Margin="2,6,0,14"/>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+          <CheckBox x:Name="FrontBox" Foreground="{StaticResource Text}" Margin="2,0,0,14"
+                    ToolTip="Shows the app above other windows. Your keyboard stays with the program you are using.">
+            <TextBlock Text="Come to front on a match" TextWrapping="Wrap"/>
+          </CheckBox>
+          <TextBlock Text="Alert sound" FontWeight="SemiBold" Margin="2,0,0,6"/>
+          <DockPanel>
+            <Button x:Name="MuteButton" Style="{StaticResource Icon}" FontSize="15" Click="Mute_Click"/>
+            <Slider x:Name="VolumeSlider" Minimum="0" Maximum="1" VerticalAlignment="Center" Margin="6,0,0,0"
+                    AutomationProperties.Name="Alert volume"/>
+          </DockPanel>
+          <UniformGrid Columns="2" Margin="0,8,0,0">
+            <Button Content="Test" Click="TestSound_Click" Margin="0,0,4,0"/>
+            <Button x:Name="SoundButton" Click="ChooseSound_Click" Margin="4,0,0,0"/>
+          </UniformGrid>
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Saved searches" FontWeight="SemiBold" Margin="2,0,0,6"/>
+        <Grid>
+          <TextBlock x:Name="NoSaved" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="2,0"
+                     Text="Fill in a search, then use the save icon in its title bar to keep it here."/>
+          <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="SavedList"/></ScrollViewer>
+        </Grid>
+      </DockPanel>
+    </Border>
+    <!-- While one search fills the window, this strip keeps the others and their alerts in sight. -->
+    <WrapPanel DockPanel.Dock="Top" x:Name="Strip" Margin="6,6,6,0" Visibility="Collapsed"/>
+    <Grid ClipToBounds="True">
+      <TextBlock x:Name="EmptyText" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"
+                 Foreground="{StaticResource Muted}" FontSize="15" LineHeight="24"
+                 Text="No searches open.&#x0a;Start a new search, or open a saved one from the left."/>
+      <local:TileGrid x:Name="Tiles" Margin="4"/>
+    </Grid>
+  </DockPanel>
+</Window>

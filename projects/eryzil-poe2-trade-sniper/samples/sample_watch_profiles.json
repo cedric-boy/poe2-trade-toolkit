@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "profiles": [
+    {
+      "name": "Demo Titan Mace Upgrade",
+      "league": "Runes of Aldur",
+      "search_url": "https://www.pathofexile.com/trade2/search/poe2/Runes%20of%20Aldur/demo-titan-mace-upgrade",
+      "max_price": 5,
+      "currency": "divine",
+      "refresh_seconds": 60,
+      "enabled": false,
+      "notes": "Fake demo profile for testing imports. Replace the URL with your own official saved-search URL before enabling.",
+      "tags": "demo, weapon, mace"
+    },
+    {
+      "name": "Demo Attack Speed Jewel",
+      "league": "Runes of Aldur",
+      "search_url": "https://www.pathofexile.com/trade2/search/poe2/Runes%20of%20Aldur/demo-attack-speed-jewel",
+      "max_price": 5,
+      "currency": "exalted",
+      "refresh_seconds": 60,
+      "enabled": false,
+      "notes": "Fake demo profile for testing imports. Replace the URL with your own official saved-search URL before enabling.",
+      "tags": "demo, jewel, attack speed"
+    },
+    {
+      "name": "Demo Resistance Ring",
+      "league": "Runes of Aldur",
+      "search_url": "https://www.pathofexile.com/trade2/search/poe2/Runes%20of%20Aldur/demo-resistance-ring",
+      "max_price": 10,
+      "currency": "exalted",
+      "refresh_seconds": 60,
+      "enabled": false,
+      "notes": "Fake demo profile for testing imports. Replace the URL with your own official saved-search URL before enabling.",
+      "tags": "demo, ring, resistance"
+    }
+  ]
+}
